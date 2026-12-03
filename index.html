@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <meta name="description" content="Track income and expenses in your browser. Data stays on your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath d='M18 24h28M18 34h28M18 44h16' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Expense Tracker</h1>
+    <p class="sub">Your data stays in this browser.</p>
+  </header>
+
+  <main>
+    <section class="balance" aria-labelledby="bal-label">
+      <p id="bal-label" class="bal-label">Balance for <span id="period-label">all time</span></p>
+      <p id="balance" class="bal-amount">₹0.00</p>
+      <div class="flow">
+        <p class="in"><span>Income</span><strong id="total-income">₹0.00</strong></p>
+        <p class="out"><span>Expenses</span><strong id="total-expense">₹0.00</strong></p>
+      </div>
+    </section>
+
+    <section class="panel add" aria-labelledby="add-h">
+      <h2 id="add-h">Add transaction</h2>
+      <form id="tx-form" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Transaction type">
+          <input type="radio" name="type" id="t-exp" value="expense" checked>
+          <label for="t-exp">Expense</label>
+          <input type="radio" name="type" id="t-inc" value="income">
+          <label for="t-inc">Income</label>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="note">Note (optional)</label>
+            <input id="note" name="note" type="text" maxlength="60" placeholder="e.g. Lunch with team">
+          </div>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button class="btn primary" type="submit">Add transaction</button>
+      </form>
+    </section>
+
+    <section class="panel breakdown" aria-labelledby="bd-h">
+      <h2 id="bd-h">Where the money went</h2>
+      <ul id="breakdown" class="bars"></ul>
+      <p id="breakdown-empty" class="empty" hidden>No expenses in this period.</p>
+    </section>
+
+    <section class="panel history" aria-labelledby="hist-h">
+      <div class="hist-head">
+        <h2 id="hist-h">Transactions</h2>
+        <button class="btn ghost" id="export-btn" type="button">Export CSV</button>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="f-month">Month</label>
+          <input id="f-month" type="month">
+        </div>
+        <div class="field">
+          <label for="f-type">Type</label>
+          <select id="f-type">
+            <option value="all">All</option>
+            <option value="expense">Expenses</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="f-search">Search</label>
+          <input id="f-search" type="search" placeholder="Category or note">
+        </div>
+        <button class="btn ghost" id="all-time-btn" type="button">Show all time</button>
+      </div>
+      <ul id="tx-list" class="tx-list"></ul>
+      <p id="list-empty" class="empty" hidden>No transactions yet. Add your first one above.</p>
+      <button class="btn danger" id="clear-btn" type="button">Delete all data</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button id="toast-undo" type="button" hidden>Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
